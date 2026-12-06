@@ -8,10 +8,13 @@ import lock from '../package-lock.json';
 test('release metadata and every current UI label use one package version', () => {
   assert.equal(appVersion, pkg.build.buildVersion);
   assert.match(appVersion, /^\d+\.\d+\.\d+(?:\.\d+)?$/);
-  assert.match(pkg.version, /^2\.0\.0-beta\.\d+$/);
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+  assert.match(pkg.build.buildNumber, /^\d+$/);
+  assert.equal(appVersion, `${pkg.version}.${pkg.build.buildNumber}`);
   assert.equal(pkg.version, lock.version);
   assert.equal(pkg.version, lock.packages[''].version);
-  assert.equal(pkg.build.directories.output, `release/beta${pkg.version.split('.').at(-1)}`);
+  assert.equal(pkg.build.directories.output, `release/v${appVersion}`);
+  assert.equal(pkg.build.artifactName, `Career-Assistant-2-V${appVersion}-win-x64.\${ext}`);
   for (const file of readdirSync('src', { recursive: true })
     .map(String)
     .filter((f) => /\.(tsx?|html)$/.test(f))) {
@@ -22,7 +25,7 @@ test('release metadata and every current UI label use one package version', () =
     assert.match(readFileSync(file, 'utf8'), /appVersion/);
 });
 
-test('Windows Beta uses the dedicated ZIP target and app identity', () => {
+test('Windows release uses the dedicated ZIP target and app identity', () => {
   assert.equal(pkg.build.appId, 'com.careerassistant.v2.desktop');
   assert.deepEqual(
     pkg.build.win.target.map((t) => t.target),

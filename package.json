@@ -1,7 +1,7 @@
 {
   "name": "career-assistant-2",
-  "productName": "Career Assistant 2.0",
-  "version": "2.0.0-beta.15",
+  "productName": "Career Assistant 2",
+  "version": "2.0.0",
   "private": true,
   "license": "MIT",
   "description": "Local-first Windows job application workspace / Windows 本地优先求职工作台",
@@ -52,10 +52,10 @@
   },
   "build": {
     "appId": "com.careerassistant.v2.desktop",
-    "productName": "Career Assistant 2.0",
-    "artifactName": "Career-Assistant-2.0-Beta15-open-source-win-x64.${ext}",
+    "productName": "Career Assistant 2",
+    "artifactName": "Career-Assistant-2-V2.0.0.15-win-x64.${ext}",
     "directories": {
-      "output": "release/beta15",
+      "output": "release/v2.0.0.15",
       "buildResources": "build"
     },
     "files": [
@@ -93,6 +93,7 @@
       }
     ],
     "buildVersion": "2.0.0.15",
+    "buildNumber": "15",
     "electronVersion": "44.12.1",
     "extraFiles": [
       {

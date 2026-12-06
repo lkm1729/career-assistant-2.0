@@ -501,7 +501,7 @@ const english: Record<string,string> = {
   "求职工具版": "Career workspace",
   "履历分类": "Profile categories",
   "重新读取本机履历": "Reload profile",
-  "Beta 1 已保存的履历文字": "Profile text saved in Beta 1",
+  "旧版已保存的履历文字": "Previously saved profile text",
   "可在「个人履历」中开启引用。": "Enable sharing on the Personal profile page.",
   "选择本次引用的履历栏目": "Choose profile sections",
   "超出当前输入余量，请减少栏目或精简文字。": "Choose fewer sections or shorten the text to fit the input limit.",

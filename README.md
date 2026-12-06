@@ -2,7 +2,7 @@
   <img src="public/app-icon.png" alt="" width="80" height="80">
 </p>
 
-<h1 align="center">Career Assistant 2.0</h1>
+<h1 align="center">Career Assistant 2 正式版</h1>
 
 <p align="center">从整理履历、核对岗位要求，到准备面试的 Windows 求职工作台。</p>
 
@@ -12,9 +12,20 @@
   <a href="CHANGELOG.md">更新记录</a>
 </p>
 
-Career Assistant 2.0 将个人履历、职缺资料和申请草稿保存在本机。你可以对照岗位要求查看原文证据，再用同一份资料准备 CV、求职信、面试问答和感谢信。软件界面与生成内容可单独选择语言。
+**V2.0.0.15** · Windows x64 便携版 · MIT
 
-**Beta 15** · Windows x64 便携版 · MIT
+Career Assistant 2 建基于 Career Assistant 1.0，并整合了 Resume Embellishment 简历润色工具的排版与导出流程。它把履历管理、岗位评估、申请材料、面试准备和面试后跟进放在同一个 Windows 工作台里。 软件界面与生成内容可单独选择语言。
+
+## 相比前代工具
+
+| 前代工具 | Career Assistant 2 的改进 |
+| --- | --- |
+| [Career Assistant 1.0](https://github.com/lkm1729/career-assistant) 已支持按工作台导入普通 CV、核对发送资料、评估岗位匹配及生成申请材料。 | 增加可反复引用的个人履历（**Master CV**），可将岗位资料和所选履历带入后续工作台，并新增面试后感谢信。 |
+| [Resume Embellishment](https://github.com/lkm1729/resume-embellishment) 专注为已有简历和求职信设计版式。 | 在同一流程里完成针对岗位的内容撰写，再独立调整版式、预览 A4 并导出。简历和求职信支持 Word 与 PDF，简历也支持 PNG。 |
+
+**Master CV 是长期维护的个人履历库。** 普通投递 CV 通常只保留和某个岗位相关的内容。Master CV 可以收录更完整的教育、工作、项目、技能和其他经历，也可以通过导入文件或读取个人网站补充资料。评估岗位或撰写材料时，可勾选本次需要的条目。AI 能据此了解单份投递 CV 省略的背景，并使用你选定的原文作为匹配或写作依据。
+
+本项目由 **GPT-6.2 Astra** 和 **GPT-6.2 Sol** 辅助开发。
 
 ## 求职流程
 
@@ -27,8 +38,8 @@ Career Assistant 2.0 将个人履历、职缺资料和申请草稿保存在本�
 
 ## Windows 快速开始
 
-1. 打开 [Releases](https://github.com/lkm1729/career-assistant-2.0/releases)，选择 **Beta 15**，下载 `Career-Assistant-2.0-Beta15-open-source-win-x64.zip` 和 `SHA256SUMS.txt`。在下载目录运行 `Get-FileHash -Algorithm SHA256 -LiteralPath "Career-Assistant-2.0-Beta15-open-source-win-x64.zip"`，将结果与校验文件比较。
-2. 将整个 ZIP 解压到一个文件夹，双击 `Career Assistant 2.0.exe`。便携版程序尚未签名，Windows 可能显示 SmartScreen 提示。
+1. 打开 [Releases](https://github.com/lkm1729/career-assistant-2.0/releases)，选择 **Career Assistant 2 正式版 · V2.0.0.15**，下载 `Career-Assistant-2-V2.0.0.15-win-x64.zip` 和 `SHA256SUMS.txt`。在下载目录运行 `Get-FileHash -Algorithm SHA256 -LiteralPath "Career-Assistant-2-V2.0.0.15-win-x64.zip"`，将结果与校验文件比较。
+2. 将整个 ZIP 解压到一个文件夹，双击 `Career Assistant 2.exe`。便携版程序尚未签名，Windows 可能显示 SmartScreen 提示。
 3. 在「个人履历」填写经历或导入资料，再到「空缺评估」粘贴岗位链接或正文。遇到需要登录的招聘网站，可用内置浏览器手动登录，回到岗位详情页后继续读取。
 4. 使用 AI 时，在「软件设置」配置自己的模型供应商、Base URL 和 API Key。发送前核对模型和资料清单，采用结果前核对事实、引用与联系方式。
 
@@ -53,7 +64,7 @@ npm run build
 npm start
 ```
 
-开发模式运行 `npm run dev`。运行 `npm test` 执行单元测试，运行 `npm run package` 生成 Windows x64 ZIP，输出目录为 `release/beta15/`。首次安装依赖或打包需要联网。
+开发模式运行 `npm run dev`。运行 `npm test` 执行单元测试，运行 `npm run package` 生成 Windows x64 ZIP，输出目录为 `release/v2.0.0.15/`。首次安装依赖或打包需要联网。
 
 ## 参与贡献
 
@@ -63,4 +74,4 @@ npm start
 
 ## English overview
 
-Career Assistant 2.0 is a local-first Windows workspace for organising application materials, checking job-fit evidence, editing a CV and cover letter, and preparing for interviews. Download the portable Windows x64 ZIP from [Releases](https://github.com/lkm1729/career-assistant-2.0/releases), extract it, and open `Career Assistant 2.0.exe`. Switch the interface to **EN** in the upper right. AI features use your configured provider, and true A4 pagination requires desktop Microsoft Word.
+Career Assistant 2 is a local-first Windows workspace for organising application materials, checking job-fit evidence, editing a CV and cover letter, and preparing for interviews. Download the portable Windows x64 ZIP from [Releases](https://github.com/lkm1729/career-assistant-2.0/releases), extract it, and open `Career Assistant 2.exe`. Switch the interface to **EN** in the upper right. AI features use your configured provider, and true A4 pagination requires desktop Microsoft Word.

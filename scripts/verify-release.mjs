@@ -63,7 +63,7 @@ for (const directoryName of ['dist', 'dist-electron']) {
 const metadata = JSON.parse(extractFile(asar, 'package.json').toString());
 assert.equal(metadata.version, config.version);
 // electron-builder strips build config from packaged metadata; UI was compiled from buildVersion.
-assert.equal(metadata.version.replace(/(?:-beta\.|\+)(\d+)$/, '.$1'), releaseVersion);
+assert.equal(`${metadata.version}.${config.build.buildNumber}`, releaseVersion);
 console.log(
   'Release artifact PASS: app-only fuses, ASAR integrity, no elevate.exe, no test scripts/data, matching build content, version ' +
     releaseVersion,

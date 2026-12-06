@@ -48,7 +48,7 @@ import { pathToFileURL } from 'node:url';
 import { WorkspaceStore } from './workspace-store.js';
 import { assertWorkspaceId } from '../shared/validation.js';
 
-app.setName('Career Assistant 2.0');
+app.setName('Career Assistant 2');
 app.setPath('userData', join(app.getPath('appData'), 'Career Assistant 2.0'));
 // Release binaries are app-only: no renderer debugging endpoints or dev server override.
 if (app.isPackaged) {
@@ -1204,7 +1204,7 @@ else {
         height: 1000,
         minWidth: 860,
         minHeight: 640,
-        title: 'Career Assistant · 求职助手',
+        title: 'Career Assistant 2 · 求职助手',
         icon: join(__dirname,'../dist/app-icon.png'),
         backgroundColor: '#f6f8f7',
         show: false,

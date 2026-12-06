@@ -117,7 +117,7 @@ test('upgraded profile is independent, recovers a failed save, and fits both the
     await expect(page.getByRole('button', { name: '简历评分', exact: true })).toHaveCount(0);
     await page.getByRole('button', { name: '个人履历', exact: true }).click();
     await expect(page.getByLabel('职缺链接')).toHaveCount(0);
-    await page.getByText('Beta 1 已保存的履历文字', { exact: true }).click();
+    await page.getByText('旧版已保存的履历文字', { exact: true }).click();
     const old = page.getByRole('textbox', { name: '技能与语言', exact: true });
     await expect(old).toHaveValue('Existing skills');
     await old.fill('');

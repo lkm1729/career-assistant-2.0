@@ -337,7 +337,7 @@ export function ProfilePage({
       </div>
       {legacy.length > 0 && (
         <details className="card profile-content">
-          <summary>{t("Beta 1 已保存的履历文字")}</summary>
+          <summary>{t("旧版已保存的履历文字")}</summary>
           {legacy.map((k) => (
             <ProfileField
               key={k}
