@@ -1,0 +1,132 @@
+.practice-board {
+  display: grid;
+  gap: 1.75rem;
+  margin-block: 1.2rem;
+}
+.practice-board h3 {
+  margin: 0.25rem 0 1rem;
+  font-size: 1.4rem;
+}
+.practice-board h3 small,
+.board-method {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.board-intel-layer {
+  border-left: 3px solid #8470bb;
+  padding: 0.25rem 1rem;
+  margin: 0.9rem 0;
+}
+.board-intel-layer h4,
+.board-closing h4,
+.board-followup h4 {
+  font-size: 1.02rem;
+  margin: 0.1rem 0 0.45rem;
+}
+.board-intel-layer p,
+.board-closing p {
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0.4rem 0;
+  overflow-wrap: anywhere;
+}
+.board-intel-layer ul {
+  padding-inline-start: 1.2rem;
+}
+.board-intel-layer h4 {
+  font-size: 1.15rem;
+}
+.board-intel-layer p {
+  font-size: 1.06rem;
+}
+.board-intel-layer details,
+.board-intel-layer small {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.board-intel-layer blockquote {
+  margin: 0.5rem 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid #aaa0bb;
+  white-space: pre-wrap;
+}
+.board-topic,
+.board-closing article {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--border, #bbb7c2);
+}
+.board-topic summary,
+.board-intel details summary {
+  cursor: pointer;
+}
+.board-topic summary {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.board-method {
+  margin-inline-start: 0.6rem;
+}
+.board-topic-content {
+  margin: 0.7rem 0 0 0.55rem;
+}
+.board-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  margin: 0.5rem 0;
+}
+.board-followup {
+  margin: 0.7rem 0;
+  padding: 0.5rem 0 0.5rem 0.85rem;
+  border-left: 2px solid #8470bb;
+}
+.board-edit-label {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.8rem 0;
+}
+.practice-board .interview-answer {
+  white-space: pre-wrap;
+}
+
+.practice-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.8rem; margin-top:1rem; }
+.practice-add { background:#562989; color:white; border:1px solid #7946a7; border-radius:.7rem; padding:.55rem .9rem; font-weight:650; transition:background .15s, transform .15s; }
+.practice-add-main { padding:.7rem 1.1rem; font-size:1rem; }
+.practice-add:hover:enabled { background:#6936a2; transform:translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .practice-add:hover:enabled { transform:none; } }
+
+/* SVG dash offsets increase clockwise along the rectangular title frame. */
+.practice-board .board-title {
+  position:relative; display:inline-flex; align-items:center; gap:.55rem;
+  padding:.38rem .75rem; border-radius:6px; isolation:isolate;
+}
+.board-title > svg:not(.title-trail) { width:1.15em; height:1.15em; color:var(--accent,#633992); }
+.title-trail { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.title-trail rect { fill:none; stroke:#602e96; stroke-width:1; vector-effect:non-scaling-stroke; }
+.title-trail .trail-base { opacity:.14; }
+.title-trail .trail-tail { stroke-dasharray:16 84; opacity:.35; animation:board-perimeter 5.5s linear infinite; }
+.title-trail .trail-tip { stroke-dasharray:5 95; animation:board-perimeter 5.5s linear infinite; }
+@keyframes board-perimeter { to { stroke-dashoffset:-100; } }
+.practice-board .board-ink {
+  --ink:#643997; --tint:#9b68c0;
+  background-image:linear-gradient(110deg, transparent 42%, #ffffffbd 50%, transparent 58%),
+    linear-gradient(90deg,var(--ink) 0%,var(--tint) 50%,var(--ink) 100%);
+  background-size:260% 100%,200% 100%;
+  background-clip:text; color:transparent;
+  animation:board-ink 3.8s linear infinite;
+}
+.practice-board .board-ink-blue { --ink:#194d91; --tint:#4485c8; }
+:root[data-theme='dark'] .practice-board .board-ink { --ink:#bc90ea; --tint:#e7cffa; }
+:root[data-theme='dark'] .practice-board .board-ink-blue { --ink:#76aaf3; --tint:#bce3ff; }
+@keyframes board-ink {
+  0% {background-position:100% 0,0% 0;}
+  50% {background-position:50% 0,100% 0;}
+  100% {background-position:0% 0,0% 0;}
+}
+@media (prefers-reduced-motion: reduce), (forced-colors:active) {
+  .practice-board .board-ink {animation:none; background:none; color:var(--ink);}
+  .practice-board .title-trail rect {animation:none;}
+}
+.board-topic {content-visibility:auto;contain-intrinsic-size:auto 3.8rem;}

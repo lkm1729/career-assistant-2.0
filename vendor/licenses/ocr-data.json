@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/tesseract-ocr/tessdata/tree/277725be3b123d384af6f1ce237fc274421e502b",
+  "distribution": "https://github.com/naptha/tessdata/tree/b86746569320a6103cea84cc2b8d9ee74f0f45d3/4.0.0",
+  "license": "Apache-2.0",
+  "notices": ["tessdata-4.0.0-COPYING.txt", "tessdata-Apache-LICENSE.txt"],
+  "models": {
+    "eng": {
+      "sha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",
+      "uncompressedUpstreamGitBlob": "f4744c201359d02ced6914c77f0de68ee9bbdd74"
+    },
+    "chi_sim": {
+      "sha256": "59388039851e4d1293d729c183fd8c1fa9bbbb959eed996e945024671e68c1d6",
+      "uncompressedUpstreamGitBlob": "eeb66cfbd9c02b170a6aeeece673910793d8d8c4"
+    }
+  }
+}

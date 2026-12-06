@@ -1,0 +1,13 @@
+Career Assistant 2.0 · Beta 15 · Windows x64
+
+解压整个 ZIP 到同一文件夹，然后运行 Career Assistant 2.0.exe。
+本公开构建显示版本 2.0.0.15，Git 标签为 v2.0.0-beta.15。
+该便携版 EXE 没有代码签名。请从项目发布页获取，并按 SHA256SUMS.txt 校验 ZIP。
+
+可在「个人履历」和各工作台离线编辑。使用 AI 时，请配置自己的供应商，
+并在发送前核对模型与资料清单。应用数据位于 %APPDATA%\Career Assistant 2.0。
+桌面版 Microsoft Word 提供实际分页预览。也可保存 DOCX 或选择兼容 PDF 排版。
+
+Project license: LICENSE.txt (MIT).
+Third-party notices: resources/licenses/THIRD-PARTY-NOTICES.txt
+Electron and Chromium notices: LICENSE.electron.txt and LICENSES.chromium.html
