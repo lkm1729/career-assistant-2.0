@@ -74,7 +74,7 @@ export function applyWebLayout(body:string, response:string) {
 
 export async function formatVacancyBody(body: string, connection: ConnectionInfo, apiKey: string, signal: AbortSignal, images:string[]=[]) {
   if (typeof body !== 'string' || !body.trim() || body.length > vacancyLimits.body) throw Error('职缺正文长度无效。');
-  if(images.length>materialLimits.images || images.reduce((n,s)=>n+imageByteSize(s),0)>materialLimits.imageBytes)
+  if(images.length>materialLimits.vacancyScreens || images.reduce((n,s)=>n+imageByteSize(s),0)>materialLimits.imageBytes)
     throw Error('排版截图超出单次请求上限。');
   const numbered=body.split('\n').map((line,i)=>(i+1)+' '+line).join('\n');
   const response = await streamModel(connection.protocol, {

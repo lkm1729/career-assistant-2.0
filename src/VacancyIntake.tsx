@@ -135,7 +135,7 @@ export function VacancyIntake({
         <Link2 size={20} /> {t(reference?'添加职缺参考资料':'填写职缺内容')}</h2>
       <fieldset className="workspace-fields" disabled={busy}>
         {connection && <small className="vacancy-routing-note">
-          {t('读取时自动排版')} · {connection.providerName} / {connection.modelName} · {t(canReadScreens?'发送正文及最多 32 张截图':'仅发送正文')}
+          {t('读取时自动排版')} · {connection.providerName} / {connection.modelName} · {t(canReadScreens?'发送正文及最多 64 张截图':'仅发送正文')}
         </small>}
         <label htmlFor="vacancy-url">{t(reference?'参考网页链接':'职缺链接')}</label>
         <div className="vacancy-link">

@@ -106,7 +106,7 @@ export async function captureWebSegments(
     size = 0,
     next = 0,
     previous = -1;
-  const maximumScreens = options.vacancy ? materialLimits.pages : maxSiteImages;
+  const maximumScreens = options.vacancy ? materialLimits.vacancyScreens : maxSiteImages;
   const deadline = Date.now() + (options.vacancy ? 100000 : 52000);
   try {
     await options.check();

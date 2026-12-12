@@ -3,6 +3,8 @@ import { WriteQueue } from './write-queue';
 import type { CandidateProfile } from '../shared/candidate-profile';
 import type { Preferences, Snapshot, WorkspaceDraft, WorkspaceId } from '../shared/contracts';
 
+const profileSaveDelay = 350;
+
 export function useWorkspace() {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -12,6 +14,8 @@ export function useWorkspace() {
   const [profile, setProfile] = useState<CandidateProfile | null>(null);
   const latestProfile = useRef<CandidateProfile | null>(null);
   const [profileError, setProfileError] = useState(false);
+  const [profileSaveScheduled, setProfileSaveScheduled] = useState(false);
+  const profileSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const loadProfile = useCallback(async () => {
     try {
       const value = await window.career!.profile.load();
@@ -75,12 +79,36 @@ export function useWorkspace() {
     },
     [enqueue],
   );
-  const updateProfile = (value: CandidateProfile) => {
-    if (!latestProfile.current) return;
-    latestProfile.current = value;
-    setProfile(value);
+  const savePendingProfile = useCallback(() => {
+    if (profileSaveTimer.current === null) return;
+    clearTimeout(profileSaveTimer.current);
+    profileSaveTimer.current = null;
+    setProfileSaveScheduled(false);
+    const value = latestProfile.current!;
     enqueue('profile', () => window.career!.profile.save(value));
-  };
+  }, [enqueue]);
+
+  const updateProfile = useCallback(
+    (value: CandidateProfile) => {
+      if (!latestProfile.current) return;
+      latestProfile.current = value;
+      setProfile(value);
+      if (profileSaveTimer.current !== null) clearTimeout(profileSaveTimer.current);
+      // Avoid cloning, validating and writing the full profile for every keystroke.
+      profileSaveTimer.current = setTimeout(savePendingProfile, profileSaveDelay);
+      setProfileSaveScheduled(true);
+    },
+    [savePendingProfile],
+  );
+
+  const flush = useCallback(async () => {
+    let saved: boolean;
+    do {
+      savePendingProfile();
+      saved = await queue.current!.flush();
+    } while (profileSaveTimer.current !== null);
+    return saved;
+  }, [savePendingProfile]);
 
   const updatePreferences = useCallback(
     (patch: Partial<Preferences>) => {
@@ -98,21 +126,25 @@ export function useWorkspace() {
 
   const retrySave = useCallback(() => {
     if (!current.current || !window.career) return;
-    if (latestProfile.current)
-      enqueue('profile', () => window.career!.profile.save(latestProfile.current!));
+    if (profileSaveTimer.current !== null) {
+      savePendingProfile();
+    } else {
+      const value = latestProfile.current;
+      if (value) enqueue('profile', () => window.career!.profile.save(value));
+    }
     for (const [id, draft] of Object.entries(current.current.workspaces)) {
       enqueue(id, () => window.career!.saveWorkspace(id as WorkspaceId, draft));
     }
     enqueue('preferences', () => window.career!.savePreferences(current.current!.preferences));
-  }, [enqueue]);
+  }, [enqueue, savePendingProfile]);
 
   useEffect(
     () =>
       window.career?.onBeforeClose(async () => {
-        const saved = await queue.current!.flush();
+        const saved = await flush();
         return current.current !== null && saved;
       }),
-    [],
+    [flush],
   );
 
   const refreshResume = useCallback(async (page: WorkspaceId = 'resume') => {
@@ -134,12 +166,12 @@ export function useWorkspace() {
     refreshResume,
     snapshot,
     loadError,
-    saving,
+    saving: saving || profileSaveScheduled,
     saveError,
     load,
     updateDraft,
     updatePreferences,
     retrySave,
-    flush: () => queue.current!.flush(),
+    flush,
   };
 }

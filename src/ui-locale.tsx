@@ -22,7 +22,7 @@ const english: Record<string,string> = {
   "一次生成三层公司情报、20–25 道主问题、每题 2–3 道追问和全部参考回答，以及面试反问。":"Generate three research layers, 20–25 main questions, 2–3 follow-ups each, all sample answers, and questions for the interviewer in one request.",
   "核对待补问题与上下文":"Review pending questions and their context",
   "读取时自动排版":"Format automatically when reading",
-  "发送正文及最多 32 张截图":"Send text and up to 32 screenshots",
+  "发送正文及最多 64 张截图":"Send text and up to 64 screenshots",
   "重新排版":"Reformat",
   "排版失败，已保留原文。可点击「重新排版」重试。":"Formatting failed. Your text has been kept. Select Reformat to try again.",
   "管理已存截图":"Manage saved screenshots",

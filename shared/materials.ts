@@ -10,6 +10,7 @@ export const materialLimits = {
   text: 200000,
   imageBytes: 50 * 1024 * 1024,
   images: 32,
+  vacancyScreens: 64,
   pixels: 20000000,
 } as const;
 /** Decoded payload size, excluding the MIME prefix and base64 padding. */

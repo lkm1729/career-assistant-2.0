@@ -25,10 +25,11 @@ export function assertMaterialPage(page: unknown): asserts page is MaterialPage 
 export function assertPurpose(purpose: unknown): asserts purpose is MaterialPurpose {
   if (!['resume', 'job', 'evidence'].includes(String(purpose))) throw new AiError('资料用途无效。');
 }
-export function assertSendBudget(imageCount:number, imageBytes:number, textCount:number) {
-  if (imageCount > limits.images || imageBytes > limits.imageBytes || textCount > limits.text) {
+export function assertSendBudget(imageCount:number, imageBytes:number, textCount:number, vacancyScreenCount = 0) {
+  const imageLimit = Math.min(limits.images + vacancyScreenCount, limits.vacancyScreens);
+  if (imageCount > imageLimit || imageBytes > limits.imageBytes || textCount > limits.text) {
     throw new AiError(
-      '所选资料超过本次预算：'+imageCount+'/'+limits.images+' 张图、'+imageBytes.toLocaleString('en-US')+
+      '所选资料超过本次预算：'+imageCount+'/'+imageLimit+' 张图、'+imageBytes.toLocaleString('en-US')+
       '/'+limits.imageBytes.toLocaleString('en-US')+' 字节（50 MiB）、'+textCount+'/'+limits.text+' 字符。请减少已选资料或移除多余截图后重试。'
     );
   }
@@ -380,7 +381,7 @@ export class MaterialStore {
       item.name='网页 · '+item.sourceTitle;
       item.webCapture={coverage:capture.coverage,sourceKey};
       const digest=createHash('sha256').update(input.text);
-      if(capture.images.length>limits.pages || capture.images.reduce((n,s)=>n+imageByteSize(s),0)>limits.imageBytes)
+      if(capture.images.length>limits.vacancyScreens || capture.images.reduce((n,s)=>n+imageByteSize(s),0)>limits.imageBytes)
         throw new AiError('分段截图超出保存上限。');
       if(capture.images.length) item.pages=capture.images.map((image,index)=>{
         digest.update(image);
@@ -625,7 +626,13 @@ export class MaterialStore {
       (n, i) => n + i.pages.reduce((a, p) => a + imageByteSize(p.image), 0),
       0,
     );
-    if (resumeId === undefined) assertSendBudget(imageCount, imageBytes, textCount);
+    if (resumeId === undefined) {
+      const vacancyScreenCount = items.reduce(
+        (n, item) => n + (item.webCapture ? item.pages.filter((page) => page.image).length : 0),
+        0,
+      );
+      assertSendBudget(imageCount, imageBytes, textCount, vacancyScreenCount);
+    }
     for (const item of items) {
       if (!item.totalPages || item.totalPages !== item.pages.length ||
           item.pages.some((sheet, index) => sheet.number !== index + 1)) {

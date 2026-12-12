@@ -18,24 +18,28 @@ test('model layout preserves source words, supports nested headings and bullets,
 test('long website snapshots retain every local screen while sending a first-to-last selection or the full text only',()=>{
   const db=new MaterialStore(':memory:');
   try{
-    const images=Array.from({length:38},(_,n)=>'data:image/jpeg;base64,'+Buffer.from(String(n)).toString('base64'));
+    const images=Array.from({length:64},(_,n)=>'data:image/jpeg;base64,'+Buffer.from(String(n)).toString('base64'));
     const pasted={title:'Posting',sourceUrl:'https://example.com/jobs/123',text:'All sections of this job posting.',
-      jobSource:{group:'posting' as const,tag:''}};
+      jobSource:{group:'reference' as const,tag:''}};
     db.importText('match','job',pasted,{coverage:'complete',images});
     const [saved]=db.list('match');
-    assert.equal(saved.pages.length,38);
+    assert.equal(saved.pages.length,64);
     const sampled=layoutScreens(images);
     assert.equal(sampled[0],0);
-    assert.equal(sampled.at(-1),37);
+    assert.equal(sampled.at(-1),63);
+    db.update('match',saved.id,saved.revision,true);
     const withImages=db.manifest('match',true);
-    assert.equal(withImages.imageCount,32);
+    assert.equal(withImages.imageCount,64);
     assert.deepEqual(withImages.items[0].pages.map(p=>p.image),sampled.map(n=>images[n]));
-    assert.ok(withImages.warnings.some(w=>w.includes('32/38')));
+    const overLimit = [...images, images[0]];
+    assert.equal(layoutScreens(overLimit).length, 64);
+    assert.equal(layoutScreens(overLimit).at(-1), 64);
+    assert.throws(() => db.importText('match','job',pasted,{coverage:'complete',images:overLimit}));
     const textOnly=db.manifest('match',false);
     assert.equal(textOnly.imageCount,0);
     assert.equal(textOnly.textCount,pasted.text.length);
     assert.equal(materialContent(textOnly).some(part=>part.type==='image_url'),false);
-    db.update('match',saved.id,saved.revision,false);
+    db.update('match',saved.id,withImages.items[0].revision,false);
     assert.equal(db.manifest('match',true).imageCount,0);
   }finally{db.close();}
 });
