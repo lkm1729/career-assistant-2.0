@@ -55,6 +55,7 @@ export interface DesktopBridge {
     extract(text:string,scope:string,modelId:string,revision:string):Promise<import('./profile-import').SuggestedRow[]>;
     load(): Promise<import('./candidate-profile').CandidateProfile>;
     save(profile: import('./candidate-profile').CandidateProfile): Promise<void>;
+    export(format: 'csv' | 'xlsx'): Promise<{ saved: boolean }>;
   };
   resetWorkspace(page:WorkspaceId,expected:WorkspaceDraft,revision:string):Promise<void>;
   exportA4(

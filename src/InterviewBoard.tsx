@@ -11,6 +11,7 @@ import { Modal } from './Modal';
 import { useUi } from './ui-locale';
 import type { InterviewState } from './useInterview';
 import './interview-board.css';
+import { MarkedText } from './MarkedText';
 
 type Editor = { list: string; title: string; text: string };
 const titles = {
@@ -49,7 +50,7 @@ export function PracticeBoard({
     }
   }
   function answer(q: PracticeQuestion) {
-    return q.answer && <p className="interview-answer">{displayText(q.answer, language)}</p>;
+    return q.answer && <p className="interview-answer"><MarkedText text={displayText(q.answer, language)} /></p>;
   }
   const addButton = (list: string, label: string) => (
     <div>
@@ -74,7 +75,7 @@ export function PracticeBoard({
             <ul>
               {board.intel[key].map((item, i) => (
                 <li key={i}>
-                  <p>{displayText(item, language)}</p>
+                  <p><MarkedText text={displayText(item, language)} /></p>
                   {item.citation ? (
                     <details>
                       <summary>
@@ -111,7 +112,7 @@ export function PracticeBoard({
           <details key={q.id} className="board-topic">
             <summary>
               <strong className="interview-question board-ink board-ink-blue">
-                Q{i + 1}. {displayText(q.text, language)}
+                Q{i + 1}. <MarkedText text={displayText(q.text, language)} />
               </strong>
               <span className="board-method">
                 {q.kind === 'pressure' ? t('质疑施压') : q.kind === 'open' ? '' : q.kind}
@@ -122,7 +123,7 @@ export function PracticeBoard({
               {q.followUps.map((follow, j) => (
                 <article className="board-followup" key={follow.id}>
                   <h4 className="interview-question board-ink board-ink-blue">
-                    Q{i + 1}.{j + 1}. {displayText(follow.text, language)}
+                    Q{i + 1}.{j + 1}. <MarkedText text={displayText(follow.text, language)} />
                   </h4>
                   {answer(follow)}
                 </article>
@@ -143,7 +144,7 @@ export function PracticeBoard({
         <p>{t('预备三至四条，现场选两至三条。已获解答的题目可改为追问具体例子。')}</p>
         {board.closing.map((q, i) => (
           <article key={q.id}>
-            <h4><span className="board-ink">{i + 1}. {displayText(q.text, language)}</span></h4>
+            <h4><span className="board-ink">{i + 1}. <MarkedText text={displayText(q.text, language)} /></span></h4>
           </article>
         ))}
       </section>

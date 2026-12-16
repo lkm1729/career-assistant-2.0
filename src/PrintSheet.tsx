@@ -2,6 +2,8 @@ import { memo } from 'react';
 import { layoutBlocks, type PrintBlock, type PrintPreset } from '../shared/print-document';
 import { resolveLayout, type ResumeLayout } from '../shared/resume-layout';
 import { ContactLink } from './ContactLink';
+import { MarkedText } from './MarkedText';
+import { splitPlaceholderRuns } from '../shared/placeholders';
 
 type Props = { blocks: PrintBlock[]; preset: PrintPreset; layoutJson: string };
 export const PrintSheet = memo(function PrintSheet({ blocks, preset, layoutJson, workbench }: Props & { workbench?:boolean }) {
@@ -25,11 +27,12 @@ export const PrintSheet = memo(function PrintSheet({ blocks, preset, layoutJson,
               className={b.kind === 'li' ? 'print-li' : b.firstLine ? 'letter-body' : undefined}
             >
               {b.kind === 'li' ? (b.marker ?? '•') + ' ' : ''}
-              {b.runs ? b.runs.map((r,j)=>{
-                const inner = r.italic ? <em>{r.text}</em> : r.text;
+              {b.runs ? splitPlaceholderRuns(b.runs).map((r,j)=>{
+                const marked = <MarkedText text={r.text} needsConfirmation={r.needsConfirmation}/>;
+                const inner = r.italic ? <em>{marked}</em> : marked;
                 const text = <span className={r.contact?'letter-contact':undefined}>{r.bold?<strong>{inner}</strong>:inner}</span>;
                 return r.href ? <ContactLink key={j} href={r.href} className="letter-link">{text}</ContactLink> : <span key={j}>{text}</span>;
-              }) : b.text}
+              }) : <MarkedText text={b.text}/>}
             </Tag>
           );
         })}

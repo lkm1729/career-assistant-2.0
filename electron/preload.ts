@@ -10,6 +10,7 @@ const bridge: DesktopBridge = {
     extract:(...args)=>ipcRenderer.invoke('profile:extract',...args),
     load: () => ipcRenderer.invoke('profile:load'),
     save: (profile) => ipcRenderer.invoke('profile:save', profile),
+    export: (format) => ipcRenderer.invoke('profile:export', format),
   },
   resetWorkspace:(...args)=>ipcRenderer.invoke('workspace:reset',...args),
   exportA4: (...args) => ipcRenderer.invoke('document:pdf', ...args),

@@ -1,4 +1,5 @@
 import { externalLink, type LetterRun } from './letter-print';
+import { splitPlaceholderRuns } from './placeholders';
 export interface PrintBlock {
   firstLine?: boolean;
   omitTopRule?: boolean;
@@ -19,6 +20,7 @@ export const printStyle = `
 .print-sheet h3 { font-size:11.5pt; margin:2mm 0 1mm; }
 .print-sheet .letter-link { color:#164e80; text-decoration:underline; }
 .print-sheet .letter-contact { color:#164e80; font-size:calc(1em - 1pt); }
+.print-sheet .needs-confirmation { color:#704300; background-color:#fff0b3; font-weight:700; border-radius:2px; padding:0 2px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 .print-sheet p { margin:0 0 1.6mm; line-height:inherit; white-space:pre-line; }
 .print-sheet :is(h1,h2,h3) {line-height:inherit;letter-spacing:normal;font-weight:700;}
 .print-sheet .print-li {margin-top:0;}
@@ -83,14 +85,15 @@ export function htmlForPrint(input: unknown, preset: unknown = 'traditional', la
   const escape=(s:string)=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const content = layoutBlocks(readPrintBlocks(input), style.rule).map(({kind,text,runs,firstLine,omitTopRule,marker}) => {
       if (kind === 'hr') return '<hr>';
-      const escaped = runs ? runs.map(r=>{
-        let inner=escape(r.text);
+      const escaped = splitPlaceholderRuns(runs ?? [{ text }]).map(r=>{
+        const value=escape(r.text);
+        let inner=r.needsConfirmation ? '<span class="needs-confirmation" title="待你确认并填写">'+value+'</span>' : value;
         if(r.italic)inner='<em>'+inner+'</em>';
         if(r.bold)inner='<strong>'+inner+'</strong>';
         if(r.contact)inner='<span class="letter-contact">'+inner+'</span>';
         if(r.href)inner='<a class="letter-link" href="'+escape(r.href)+'">'+inner+'</a>';
         return inner;
-      }).join('') : escape(text);
+      }).join('');
       return kind === 'li'
         ? '<p class="print-li">' + (marker ?? '•') + ' ' + escaped + '</p>'
         : '<' + kind + (firstLine?' class="letter-body"':'') + (omitTopRule?' data-omit-top-rule=""':'') +

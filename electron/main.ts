@@ -40,7 +40,13 @@ import {
   type IpcMainInvokeEvent,
 } from 'electron';
 import { mkdirSync } from 'node:fs';
-import { atomicExport } from './atomic-export.js';
+import { atomicBinaryExport, atomicExport } from './atomic-export.js';
+import {
+  isProfileExportFormat,
+  makeProfileCsv,
+  makeProfileXlsx,
+  profileExportFilename,
+} from '../shared/profile-export';
 import { isTrustedDocument } from './trusted-document.js';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
@@ -268,6 +274,23 @@ else {
       ipcMain.handle('profile:save', (event, profile) => {
         trusted(event);
         database().saveProfile(profile);
+      });
+      ipcMain.handle('profile:export', async (event, format) => {
+        trusted(event);
+        if (!isProfileExportFormat(format)) throw new AiError('个人履历导出格式无效。');
+        const result = await dialog.showSaveDialog(window!, {
+          title: '导出完整个人履历',
+          defaultPath: profileExportFilename(format),
+          filters: [{ name: format === 'csv' ? 'CSV 数据表' : 'Excel 工作簿', extensions: [format] }],
+        });
+        if (result.canceled || !result.filePath) return { saved: false };
+        const profile = database().loadProfile();
+        const bytes =
+          format === 'csv'
+            ? Buffer.from(makeProfileCsv(profile), 'utf8')
+            : makeProfileXlsx(profile);
+        await atomicBinaryExport(result.filePath, bytes);
+        return { saved: true };
       });
       ipcMain.handle('workspace:reset',(event,page,draft,revision)=>{
         trusted(event);ready().service.assertIdle();if(importing)throw new Error('请等待导入完成。');

@@ -53,9 +53,9 @@
   "build": {
     "appId": "com.careerassistant.v2.desktop",
     "productName": "Career Assistant 2",
-    "artifactName": "Career-Assistant-2-V2.0.0.16-win-x64.${ext}",
+    "artifactName": "Career-Assistant-2-V2.0.0.17-win-x64.${ext}",
     "directories": {
-      "output": "release/v2.0.0.16",
+      "output": "release/v2.0.0.17",
       "buildResources": "build"
     },
     "files": [
@@ -92,8 +92,8 @@
         ]
       }
     ],
-    "buildVersion": "2.0.0.16",
-    "buildNumber": "16",
+    "buildVersion": "2.0.0.17",
+    "buildNumber": "17",
     "electronVersion": "44.12.1",
     "extraFiles": [
       {

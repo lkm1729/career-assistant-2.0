@@ -1,5 +1,6 @@
 import { externalLink } from './letter-print';
 import type { PrintBlock } from './print-document';
+import { splitPlaceholderRuns } from './placeholders';
 
 const escape = (s:string) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
@@ -13,8 +14,11 @@ export function emailDocument(blocks:PrintBlock[]) {
     const marker=block.kind==='li' ? escape(block.marker??'•')+' ' : '';
     const size=block.kind==='h1' ? 16 : heading ? 13 : 11;
     const indent=block.firstLine ? 'text-indent:2em;' : block.kind==='li' ? 'padding-left:16pt;text-indent:-12pt;' : '';
-    const content=(block.runs??[{text:block.text}]).map(run=>{
-      let value=escape(run.text).replace(/\n/g,'<br>');
+    const content=splitPlaceholderRuns(block.runs??[{text:block.text}]).map(run=>{
+      const text=escape(run.text).replace(/\n/g,'<br>');
+      let value=run.needsConfirmation
+        ? '<span style="background-color:#fff0b3;color:#704300;font-weight:700;padding:0 2px">'+text+'</span>'
+        : text;
       if(run.italic) value='<em>'+value+'</em>';
       if(run.bold) value='<strong>'+value+'</strong>';
       const link=run.href && externalLink(run.href);

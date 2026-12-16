@@ -25,3 +25,14 @@ export async function atomicExport(
     throw error;
   }
 }
+
+export async function atomicBinaryExport(target: string, bytes: Uint8Array) {
+  const temporary = join(dirname(target), `.${basename(target)}.${randomUUID()}.tmp`);
+  try {
+    await writeFile(temporary, bytes, { flag: 'wx', flush: true });
+    await rename(temporary, target);
+  } catch (error) {
+    await unlink(temporary).catch(() => {});
+    throw error;
+  }
+}

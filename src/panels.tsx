@@ -33,6 +33,8 @@ import { GeneratedAdvice } from './ai-controls';
 import { useState, useRef, useEffect, useMemo, useContext } from 'react';
 import { UiLocale } from './ui-locale';
 import Markdown from 'react-markdown';
+import bracketPlaceholderPlugin from './placeholder-markdown';
+import { MarkedText } from './MarkedText';
 import {
   FileText,
   ImagePlus,
@@ -434,7 +436,12 @@ export function WritingPanel({
   // remains the dependency, so edits, clear/undo and version changes invalidate it.
   const renderedDocument = useMemo(
     () => (
-      <Markdown skipHtml components={id==='resume' ? resumeComponents : markdownComponents} remarkPlugins={id==='resume' ? resumePlugins : undefined}>
+      <Markdown
+        skipHtml
+        components={id === 'resume' ? resumeComponents : markdownComponents}
+        remarkPlugins={id === 'resume' ? resumePlugins : undefined}
+        rehypePlugins={[bracketPlaceholderPlugin]}
+      >
         {displayDocument}
       </Markdown>
     ),
@@ -670,7 +677,7 @@ export function WritingPanel({
                 </button>
               </div>
             ) : mode === 'raw' ? (
-              <div className="raw-document">{plainText()}</div>
+              <div className="raw-document"><MarkedText text={plainText()} /></div>
             ) : null}
             <div
               ref={previewRef}

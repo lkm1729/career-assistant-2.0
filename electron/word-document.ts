@@ -1,6 +1,7 @@
 import { strToU8, zipSync } from 'fflate';
 import { isPrintPreset, layoutBlocks, readPrintBlocks } from '../shared/print-document';
 import { resolveLayout, sectionRule } from '../shared/resume-layout';
+import { splitPlaceholderRuns } from '../shared/placeholders';
 
 const word = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const rels = 'http://schemas.openxmlformats.org/package/2006/relationships';
@@ -30,26 +31,31 @@ export function makeWord(blocks:unknown, preset:unknown, layout:unknown = {}) {
       '<w:spacing w:before="'+(heading && kind!=='h1'?144:0)+'" w:after="'+Math.round(20*(custom?.after??(heading?(kind==='h1'?8.5:2.84):style.paragraphAfter)))+'" w:line="'+Math.round(style.leading*240)+'" w:lineRule="auto"/>'+
       (kind==='li'?'<w:ind w:left="227" w:hanging="170"/>':firstLine?'<w:ind w:firstLineChars="200" w:firstLine="'+Math.round(40*size)+'"/>':'')+(align?'<w:jc w:val="'+align+'"/>':'')+
       (heading?'<w:outlineLvl w:val="'+(Number(kind[1])-1)+'"/>':'')+'</w:pPr>';
-    const runs='<w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:eastAsia="'+xml(style.eastAsia)+'"/>'+(heading && custom?.bold!==false?'<w:b/>':'')+(custom?.italic?'<w:i/>':'')+
+    const baseRunProperties='<w:rPr><w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:eastAsia="'+xml(style.eastAsia)+'"/>'+(heading && custom?.bold!==false?'<w:b/>':'')+(custom?.italic?'<w:i/>':'')+
       '<w:color w:val="'+color+'"/><w:sz w:val="'+Math.round(size*2)+'"/><w:szCs w:val="'+Math.round(size*2)+'"/></w:rPr>';
-    if(styled) {
-      let body=kind==='li'?'<w:r>'+runs+'<w:t xml:space="preserve">'+(marker ?? '•')+' </w:t></w:r>':'';
-      for(const r of styled) {
-        const runSize=Math.round(2*(size-(r.contact?1:0)));
-        const properties=runs.replace(/<w:sz(Cs)? w:val="\d+"/g,(_match,cs)=>'<w:sz'+(cs??'')+' w:val="'+runSize+'"')
-          .replace('<w:color w:val="'+color+'"','<w:color w:val="'+(r.contact||r.href?'164E80':color)+'"')
-          .replace('</w:rPr>',(r.bold&&!heading?'<w:b/>':'')+(r.italic&&!custom?.italic?'<w:i/>':'')+(r.href?'<w:u w:val="single"/>':'')+'</w:rPr>');
-        let content='<w:r>'+properties+r.text.split(/\r?\n/).map(line=>'<w:t xml:space="preserve">'+xml(line)+'</w:t>').join('<w:br/>')+'</w:r>';
-        if(r.href) {
-          const index=hyperlinks.push(r.href);
-          content='<w:hyperlink r:id="link'+index+'">'+content+'</w:hyperlink>';
-        }
-        body+=content;
+    const sourceRuns = styled ?? (text ? [{ text }] : []);
+    if(sourceRuns.length) {
+      let body=kind==='li'?'<w:r>'+baseRunProperties+'<w:t xml:space="preserve">'+(marker ?? '•')+' </w:t></w:r>':'';
+      for (const sourceRun of splitPlaceholderRuns(sourceRuns)) {
+          const runSize=Math.round(2*(size-(sourceRun.contact?1:0)));
+          const runColor=sourceRun.needsConfirmation?'704300':sourceRun.contact||sourceRun.href?'164E80':color;
+          const properties=baseRunProperties.replace(/<w:sz(Cs)? w:val="\d+"/g,(_match,cs)=>'<w:sz'+(cs??'')+' w:val="'+runSize+'"')
+            .replace('<w:color w:val="'+color+'"','<w:color w:val="'+runColor+'"')
+            .replace('</w:rPr>',(sourceRun.bold&&!heading?'<w:b/>':'')+(sourceRun.italic&&!custom?.italic?'<w:i/>':'')+(sourceRun.href?'<w:u w:val="single"/>':'')+'</w:rPr>');
+          const markedProperties=sourceRun.needsConfirmation
+            ? properties.replace('</w:rPr>','<w:shd w:val="clear" w:color="auto" w:fill="FFF0B3"/><w:b/></w:rPr>')
+            : properties;
+          let content='<w:r>'+markedProperties+sourceRun.text.split(/\r?\n/).map(line=>'<w:t xml:space="preserve">'+xml(line)+'</w:t>').join('<w:br/>')+'</w:r>';
+          if(sourceRun.href) {
+            const index=hyperlinks.push(sourceRun.href);
+            content='<w:hyperlink r:id="link'+index+'">'+content+'</w:hyperlink>';
+          }
+          body+=content;
       }
       return '<w:p>'+props+body+'</w:p>';
     }
     const body=((kind==='li'?'• ':'')+text).split(/\r?\n/).map(line=>'<w:t xml:space="preserve">'+xml(line)+'</w:t>').join('<w:br/>');
-    return '<w:p>'+props+'<w:r>'+runs+body+'</w:r></w:p>';
+    return '<w:p>'+props+'<w:r>'+baseRunProperties+body+'</w:r></w:p>';
   }).join('');
   const section='<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="'+Math.round(style.marginY*1440/25.4)+'" w:bottom="'+Math.round(style.marginY*1440/25.4)+'" w:left="'+Math.round(style.marginX*1440/25.4)+'" w:right="'+Math.round(style.marginX*1440/25.4)+'" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>';
   return Buffer.from(zipSync({

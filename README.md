@@ -12,7 +12,7 @@
   <a href="CHANGELOG.md">更新记录</a>
 </p>
 
-**V2.0.0.16** · Windows x64 便携版 · MIT
+**V2.0.0.17** · Windows x64 便携版 · MIT
 
 Career Assistant 2 建基于 Career Assistant 1.0，并整合了 Resume Embellishment 简历润色工具的排版与导出流程。它把履历管理、岗位评估、申请材料、面试准备和面试后跟进放在同一个 Windows 工作台里。 软件界面与生成内容可单独选择语言。
 
@@ -31,14 +31,14 @@ Career Assistant 2 建基于 Career Assistant 1.0，并整合了 Resume Embellis
 
 | 阶段 | 在工作台里可以做什么 |
 | --- | --- |
-| 整理资料 | 填写履历，导入网页、PDF、DOCX 或图片。查看提取文字、逐页预览和截图，并按需要引用资料。 |
+| 整理资料 | 填写履历并导出完整 CSV 或 Excel 工作簿，导入网页、PDF、DOCX 或图片。查看提取文字、逐页预览和截图，并按需要引用资料。 |
 | 空缺评估 | 阅读岗位要求与履历的匹配报告，按来源核对报告中的原文引用，再决定是否申请。 |
 | 准备申请材料 | 针对岗位编辑 CV 和求职信，查看 A4 排版并导出 Word 或 PDF。CV 也可导出 PNG。 |
 | 面试与跟进 | 整理公司和岗位资料，练习主问题及追问，面试后撰写感谢信。 |
 
 ## Windows 快速开始
 
-1. 打开 [Releases](https://github.com/lkm1729/career-assistant-2.0/releases)，选择 **Career Assistant 2 正式版 · V2.0.0.16**，下载 `Career-Assistant-2-V2.0.0.16-win-x64.zip` 和 `SHA256SUMS.txt`。在下载目录运行 `Get-FileHash -Algorithm SHA256 -LiteralPath "Career-Assistant-2-V2.0.0.16-win-x64.zip"`，将结果与校验文件比较。
+1. 打开 [Releases](https://github.com/lkm1729/career-assistant-2.0/releases)，选择 **Career Assistant 2 正式版 · V2.0.0.17**，下载 `Career-Assistant-2-V2.0.0.17-win-x64.zip` 和 `SHA256SUMS.txt`。在下载目录运行 `Get-FileHash -Algorithm SHA256 -LiteralPath "Career-Assistant-2-V2.0.0.17-win-x64.zip"`，将结果与校验文件比较。
 2. 将整个 ZIP 解压到一个文件夹，双击 `Career Assistant 2.exe`。便携版程序尚未签名，Windows 可能显示 SmartScreen 提示。
 3. 在「个人履历」填写经历或导入资料，再到「空缺评估」粘贴岗位链接或正文。遇到需要登录的招聘网站，可用内置浏览器手动登录，回到岗位详情页后继续读取。
 4. 使用 AI 时，在「软件设置」配置自己的模型供应商、Base URL 和 API Key。发送前核对模型和资料清单，采用结果前核对事实、引用与联系方式。
@@ -64,7 +64,7 @@ npm run build
 npm start
 ```
 
-开发模式运行 `npm run dev`。运行 `npm test` 执行单元测试，运行 `npm run package` 生成 Windows x64 ZIP，输出目录为 `release/v2.0.0.16/`。首次安装依赖或打包需要联网。
+开发模式运行 `npm run dev`。运行 `npm test` 执行单元测试，运行 `npm run package` 生成 Windows x64 ZIP，输出目录为 `release/v2.0.0.17/`。首次安装依赖或打包需要联网。
 
 ## 参与贡献
 

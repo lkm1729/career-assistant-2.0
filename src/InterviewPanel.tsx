@@ -14,6 +14,7 @@ import type { InterviewState } from './useInterview';
 import { Modal } from './Modal';
 import { JobSourceReview } from './JobSourceReview';
 import { jobReviewSources } from '../shared/job-review';
+import { MarkedText } from './MarkedText';
 export function InterviewPanel({ interview,language }: { interview: InterviewState;language?:'zh'|'en' }) {
   const t = useUi();
   const record = interview.current;
@@ -101,11 +102,13 @@ function InterviewResultView({ record,language }: { record: NonNullable<Intervie
       {record.pairs.map((pair, index) => (
         <article key={index} className={'interview-pair' + (requested[index]?.number.includes('.') ? ' practice-answer-followup' : '')}>
           <h3 className="interview-question">
-            Q{requested[index]?.number ?? index + 1}. {language==='en'?pair.question:pair.questionZh||pair.question}
+            Q{requested[index]?.number ?? index + 1}.{' '}
+            <MarkedText text={language === 'en' ? pair.question : pair.questionZh || pair.question} />
           </h3>
 
           <p className="interview-answer">
-            <strong>A{requested[index]?.number ?? index + 1}.</strong> {language==='en'?pair.answer:pair.answerZh||pair.answer}
+            <strong>A{requested[index]?.number ?? index + 1}.</strong>{' '}
+            <MarkedText text={language === 'en' ? pair.answer : pair.answerZh || pair.answer} />
           </p>
 
         </article>

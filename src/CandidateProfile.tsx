@@ -255,6 +255,7 @@ export function ProfilePage({
   const t=useUi();
   const [tab, setTab] = useState(0);
   const [confirm,setConfirm]=useState(false),[notice,setNotice]=useState('');
+  const [exporting,setExporting]=useState(false);
   const legacyKeys = useRef<ProfileKey[]>([]);
   if (!profile)
     return (
@@ -264,6 +265,26 @@ export function ProfilePage({
       </section>
     );
   const details = profile.details ?? blankDetails();
+  async function exportProfile(format: 'csv' | 'xlsx') {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      if (!(await flush())) {
+        setNotice(t('保存失败，请重试'));
+        return;
+      }
+      const result = await window.career!.profile.export(format);
+      setNotice(
+        result.saved
+          ? t(format === 'csv' ? '已导出个人履历 CSV。' : '已导出个人履历 XLSX。')
+          : t('已取消导出'),
+      );
+    } catch {
+      setNotice(t('个人履历导出失败，请检查目标位置后重试。'));
+    } finally {
+      setExporting(false);
+    }
+  }
   // Keep old text fields mounted while the user clears or replaces their contents.
   const legacy = (Object.keys(profileSections) as ProfileKey[]).filter(
     (k) => profile[k] || legacyKeys.current.includes(k),
@@ -348,6 +369,15 @@ export function ProfilePage({
           ))}
         </details>
       )}
+      <div className="profile-export-actions">
+        <button className="secondary" disabled={exporting} onClick={() => void exportProfile('csv')}>
+          {t('导出完整履历 CSV')}
+        </button>
+        <button className="secondary" disabled={exporting} onClick={() => void exportProfile('xlsx')}>
+          {t('导出完整履历 Excel')}
+        </button>
+      </div>
+      <small className="profile-export-note">{t('CSV 不支持嵌入项目图片和网页截图，请导出 XLSX 保留图片。')}</small>
       <div className="record-actions"><button className="primary" onClick={async()=>{update(profile);setNotice(await flush()?'个人履历已保存':'保存失败，请重试');}}>{t("保存个人履历")}</button><button className="danger" onClick={()=>setConfirm(true)}>{t("清空个人履历")}</button><span role="status">{t(notice)}</span></div>
       {confirm&&<Modal title="清空个人履历？" onClose={()=>setConfirm(false)}><p><UiLabel>{"将清空所有履历栏目、旧版文字和项目图片。已经引用到其他页的副本会保留。"}</UiLabel></p><button onClick={()=>setConfirm(false)}>{t("取消")}</button><button className="danger" onClick={async()=>{legacyKeys.current=[];update({...initialProfile});setConfirm(false);setNotice(await flush()?'个人履历已清空':'保存失败，请重试');}}>{t("确认清空个人履历")}</button></Modal>}
     </section>

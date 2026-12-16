@@ -830,6 +830,15 @@ summary {
   color: var(--secondary);
   margin-left: 0;
 }
+.needs-confirmation {
+  color: #704300;
+  background-color: #fff0b3;
+  font-weight: 700;
+  border-radius: 2px;
+  padding: 0 2px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
 .inert-link {
   color: var(--accent);
   text-decoration: underline;
@@ -3417,6 +3426,17 @@ dialog:has(.print-scroll) {
 .profile-content h2 {
   margin-bottom: 16px;
   font-size: 19px;
+}
+.profile-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+.profile-export-note {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--secondary);
 }
 .profile-grid {
   display: grid;
