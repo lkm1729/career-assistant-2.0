@@ -99,6 +99,10 @@ test('XLSX contains readable text tables, prevents formula execution, preserves 
   assert.match(workbook, /课内外经历/);
   assert.match(workbook, /网页资料/);
   assert.match(workbook, /图片与网页截图/);
+  assert.ok(
+    sheets.every((sheet) => /<sheetView\b[^>]*workbookViewId="0"/.test(strFromU8(sheet))),
+    'Each worksheet view must link to workbook view 0 so Excel can open the exported file.',
+  );
   assert.match(relationships, /styles\.xml/);
   assert.equal(Object.keys(entries).filter((path) => path.startsWith('xl/media/')).length, 3);
   assert.ok(entries['xl/drawings/drawing1.xml']);

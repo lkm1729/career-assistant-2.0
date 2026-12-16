@@ -376,7 +376,7 @@ function worksheetXml(sheet: ProfileExportSheet, imageSheet: boolean) {
     spreadsheet +
     '" xmlns:r="' +
     documentRelationships +
-    '"><sheetViews><sheetView showGridLines="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="30"/><cols>' +
+    '"><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="30"/><cols>' +
     widths +
     '</cols><sheetData>' +
     rowXml +

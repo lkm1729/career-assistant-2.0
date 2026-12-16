@@ -76,8 +76,10 @@ test('profile page exports CSV and XLSX through the native save dialog', async (
 
     const workbook = unzipSync(readFileSync(xlsxPath));
     const workbookXml = strFromU8(workbook['xl/workbook.xml']);
+    const worksheet = strFromU8(workbook['xl/worksheets/sheet1.xml']);
     assert.ok(workbookXml.includes('旧版履历'));
     assert.ok(workbookXml.includes('图片与网页截图'));
+    assert.match(worksheet, /<sheetView\b[^>]*workbookViewId="0"/);
     assert.equal(Object.keys(workbook).filter((path) => path.startsWith('xl/media/')).length, 2);
     const xlsxOptions = await app.evaluate(() =>
       Reflect.get(globalThis, 'profileExportDialogOptions') as Electron.SaveDialogOptions,
